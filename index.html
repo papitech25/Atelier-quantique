@@ -1,124 +1,131 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L’Atelier quantique</title>
-<meta name="claude:search" content="Site éducatif en français sur la physique quantique, avec des cours, des exercices corrigés, des articles, de la programmation et une page À propos. On choisit un niveau élève ou chercheur et on règle l’état d’un qubit. Fond clair ou sombre, accents bleu et rose.">
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f3f5fb;--card:#fff;--ink:#17193b;--soft:#555a7d;--blue:#3b43c4;--rose:#b52e6c;--line:#cfd3ea;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121433;--card:#1b1e46;--ink:#eceefe;--soft:#b4b8de;--blue:#a3abff;--rose:#ff8fc0;--line:#383c70;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#121433;--card:#1b1e46;--ink:#eceefe;--soft:#b4b8de;--blue:#a3abff;--rose:#ff8fc0;--line:#383c70;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
-main,header{max-width:44rem;margin:auto;padding:1rem}
-h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.2;margin:.6em 0 .4em}h1{font-size:2.2rem}
-nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
-nav a{color:var(--soft);text-decoration:none;font-weight:600}nav a[aria-current]{color:var(--blue);text-decoration:underline;text-underline-offset:.4em}
-button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2rem;padding:.3rem 1rem;cursor:pointer}
-button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
-article{background:var(--card);border-left:4px solid var(--blue);padding:.4rem 1rem;margin:1rem 0}
-article[data-n=c]{border-color:var(--rose)}
-summary{cursor:pointer;font-weight:600;color:var(--blue)}
-pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);padding:.8rem;font-size:.85rem}
-input[type=range]{width:100%;accent-color:var(--rose)}
-.bar{height:.8rem;background:var(--blue);margin-bottom:.4rem}.bar.r{background:var(--rose)}
-[hidden]{display:none!important}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="L’Atelier Quantique : cours, exercices, articles et programmation scientifique pour explorer la physique.">
+  <meta name="theme-color" content="#101a30">
+  <title>L’Atelier Quantique — Comprendre, explorer, expérimenter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header>
-<h1>L’Atelier quantique</h1>
-<nav>
-<a href="#accueil">Accueil</a><a href="#cours">Cours</a><a href="#exercices">Exercices</a><a href="#articles">Articles</a><a href="#programmation">Programmation</a><a href="#a-propos">À propos</a>
-</nav>
-<p id="niveaux">Niveau : <button data-l="tous" aria-pressed="true">Tous</button> <button data-l="e" aria-pressed="false">Élève</button> <button data-l="c" aria-pressed="false">Chercheur</button></p>
-</header>
-<main>
-<section id="accueil">
-<h2>Un qubit entre 0 et 1</h2>
-<p>Déplacez le curseur pour préparer l’état cos(θ/2)|0⟩ + sin(θ/2)|1⟩ et observez les probabilités de mesure.</p>
-<label>Angle θ : <output id="ang">90°</output><input id="th" type="range" min="0" max="180" value="90"></label>
-<div>Mesurer 0 : <b id="p0">50 %</b></div><div class="bar" id="b0" style="width:50%"></div>
-<div>Mesurer 1 : <b id="p1">50 %</b></div><div class="bar r" id="b1" style="width:50%"></div>
-<p>Ici, on apprend la physique quantique à son rythme : <a href="#cours" style="color:var(--blue)">commencez par les cours</a>. La barre bleue d’une fiche indique le niveau élève, la barre rose le niveau chercheur.</p>
-</section>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="L’Atelier Quantique, accueil">
+      <span class="brand-mark">Ψ</span><span class="brand-name">L’ATELIER <b>QUANTIQUE</b><small>SCIENCE · APPRENTISSAGE · EXPLORATION</small></span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Changer le thème" title="Mode clair / sombre">◐</button>
+      <button class="menu-button" id="menuToggle" aria-expanded="false" aria-controls="siteMenu"><span></span><span></span><span></span><b>Menu</b></button>
+    </div>
+  </header>
 
-<section id="cours" hidden>
-<h2>Cours</h2>
-<article data-n="e"><h3>La superposition</h3><p>Un bit vaut 0 ou 1. Un qubit est décrit par |ψ⟩ = α|0⟩ + β|1⟩, avec |α|² + |β|² = 1. La mesure donne 0 avec la probabilité |α|² et 1 avec la probabilité |β|².</p></article>
-<article data-n="e"><h3>La quantification de l’énergie</h3><p>Une particule enfermée dans une boîte de largeur L ne peut prendre que certaines énergies : Eₙ = n²π²ħ² / (2mL²), avec n = 1, 2, 3…</p></article>
-<article data-n="e"><h3>L’intrication</h3><p>Dans l’état (|00⟩ + |11⟩)/√2, chaque résultat pris seul est aléatoire, mais les deux mesures (dans la même base 0/1) concordent toujours. Cela ne permet pas de transmettre un message.</p></article>
-<article data-n="c"><h3>La phase de Berry</h3><p>Pour un état propre |n(R)⟩ transporté adiabatiquement le long d’une boucle C : γₙ = i∮<sub>C</sub> ⟨n|∇<sub>R</sub>n⟩·dR. Le flux de la courbure de Berry sur une surface fermée, divisé par 2π, est un entier : le nombre de Chern.</p></article>
-<article data-n="c"><h3>La matrice densité</h3><p>ρ = Σ pᵢ|ψᵢ⟩⟨ψᵢ|, avec Tr ρ = 1. La pureté Tr ρ² vaut 1 si et seulement si l’état est pur. La trace partielle d’un état intriqué pur donne un état mélangé.</p></article>
-</section>
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <aside class="site-menu" id="siteMenu" aria-hidden="true">
+    <div class="menu-top"><span>Explorer le site</span><button class="icon-button" id="menuClose" aria-label="Fermer le menu">✕</button></div>
+    <p class="menu-caption">APPRENDRE À SON RYTHME</p>
+    <nav class="menu-links" aria-label="Navigation principale">
+      <a href="#accueil"><span>⌂</span> Accueil</a>
+      <a href="#cours"><span>▤</span> Cours <i>01</i></a>
+      <a href="#exercices"><span>✎</span> Exercices <i>02</i></a>
+      <a href="#articles"><span>▧</span> Articles <i>03</i></a>
+      <a href="#programmation"><span>{ }</span> Programmation <i>04</i></a>
+      <a href="#simulations"><span>◉</span> Simulations <i>05</i></a>
+      <a href="#a-propos"><span>ⓘ</span> À propos</a>
+    </nav>
+    <div class="menu-bottom"><span class="status-dot"></span> Une plateforme indépendante de partage scientifique</div>
+  </aside>
 
-<section id="exercices" hidden>
-<h2>Exercices</h2>
-<article data-n="e"><h3>Probabilité</h3><p>|ψ⟩ = (√3|0⟩ + |1⟩)/2. Quelle est la probabilité de mesurer 1 ?</p><details><summary>Voir le corrigé</summary><p>|1/2|² = 1/4.</p></details></article>
-<article data-n="e"><h3>Niveaux d’une boîte</h3><p>Que vaut le rapport E₂/E₁ ?</p><details><summary>Voir le corrigé</summary><p>L’énergie varie comme n², donc E₂/E₁ = 4.</p></details></article>
-<article data-n="e"><h3>Deux portes de Hadamard</h3><p>Que donne H appliquée deux fois à |0⟩ ?</p><details><summary>Voir le corrigé</summary><p>H|0⟩ = (|0⟩+|1⟩)/√2. En réappliquant H, les amplitudes de |1⟩ s’annulent : on retrouve |0⟩.</p></details></article>
-<article data-n="c"><h3>Commutateur de Pauli</h3><p>Calculez [σx, σy].</p><details><summary>Voir le corrigé</summary><p>σxσy = iσz et σyσx = −iσz, donc [σx, σy] = 2iσz.</p></details></article>
-<article data-n="c"><h3>Phase de Berry d’un spin ½</h3><p>Le champ décrit un cône de demi-angle θ. Quelle phase acquiert le spin aligné sur le champ ?</p><details><summary>Voir le corrigé</summary><p>γ = −Ω/2, où Ω = 2π(1 − cos θ) est l’angle solide. Donc γ = −π(1 − cos θ).</p></details></article>
-</section>
+  <main id="main">
+    <section class="hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> EXPLORER LES SCIENCES AUTREMENT</p>
+        <h1>Comprendre le monde,<br><em>une idée à la fois.</em></h1>
+        <p class="hero-lead">Un espace pour apprendre, approfondir et expérimenter la physique — des premiers concepts aux idées les plus avancées.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#cours">Explorer les cours <span>↗</span></a>
+          <a class="text-link" href="#simulations">Découvrir les simulations <span>→</span></a>
+        </div>
+        <div class="hero-meta"><span>PHYSIQUE QUANTIQUE</span><span>·</span><span>PROGRAMMATION SCIENTIFIQUE</span><span>·</span><span>RESSOURCES</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration abstraite d'un système quantique">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="atom-core">Ψ</div><span class="particle particle-a"></span><span class="particle particle-b"></span><span class="particle particle-c"></span>
+        <div class="art-label label-top">ÉTAT QUANTIQUE <b>|ψ⟩</b></div>
+        <div class="art-label label-bottom">PROBABILITÉ <b>|α|² + |β|² = 1</b></div>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>APPRENDRE · EXPLORER · TRANSMETTRE</span></div>
+    </section>
 
-<section id="articles" hidden>
-<h2>Articles</h2>
-<article data-n="e"><h3>Le chat de Schrödinger, sans le mythe</h3><p>Cette expérience de pensée de 1935 ne dit pas qu’on a observé un chat mort et vivant. Elle pose une question : pourquoi les superpositions ne se voient-elles pas à notre échelle ?</p><p>Une grande partie de la réponse tient à la décohérence : en interagissant avec son environnement, un gros objet perd très vite ses interférences. La question de ce qu’est une mesure reste toutefois débattue.</p></article>
-<article data-n="c"><h3>Inégalité CHSH : ce qu’elle teste</h3><p>Toute théorie locale à variables cachées impose |S| ≤ 2. La mécanique quantique autorise jusqu’à 2√2, la borne de Tsirelson.</p><p>Une violation exclut cette classe de modèles sous ses hypothèses. Les expériences de 2015 ont fermé simultanément les principales échappatoires de localité et de détection.</p></article>
-</section>
+    <section class="welcome-strip">
+      <div><span class="strip-icon">✳</span><p><b>La curiosité comme point de départ.</b><br><span>Des ressources accessibles, rigoureuses et évolutives.</span></p></div>
+      <a href="#a-propos">Découvrir la démarche <span>↗</span></a>
+    </section>
 
-<section id="programmation" hidden>
-<h2>Programmation</h2>
-<article data-n="e"><h3>Simuler un qubit avec NumPy</h3><pre><code>import numpy as np
-H = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
-psi = H @ np.array([1, 0])
-print(np.abs(psi)**2)   # [0.5 0.5]</code></pre><p>À essayer : appliquez H une seconde fois.</p></article>
-<article data-n="e"><h3>Créer une paire intriquée avec Qiskit</h3><pre><code>from qiskit import QuantumCircuit
-from qiskit.primitives import StatevectorSampler
+    <section class="content-section" id="cours">
+      <div class="section-heading"><div><p class="eyebrow">01 / APPRENDRE</p><h2>Les cours<span>.</span></h2><p class="section-intro">Construire des bases solides et aller plus loin dans les concepts.</p></div><div class="level-switch" aria-label="Filtrer par niveau"><button data-level="tous" aria-pressed="true">Tous</button><button data-level="e" aria-pressed="false">Étudiant</button><button data-level="c" aria-pressed="false">Approfondissement</button></div></div>
+      <div class="card-grid" id="courseGrid">
+        <article class="resource-card" data-level-card="e"><div class="card-top"><span class="card-category">FONDAMENTAUX</span><span class="card-number">01</span></div><h3>La superposition</h3><p>Comprendre comment un qubit peut être décrit par une combinaison linéaire de deux états de base.</p><div class="formula">|ψ⟩ = α|0⟩ + β|1⟩</div><div class="card-footer"><span class="level-tag student">Étudiant</span><span>Concepts fondamentaux ↗</span></div></article>
+        <article class="resource-card" data-level-card="e"><div class="card-top"><span class="card-category">MÉCANIQUE QUANTIQUE</span><span class="card-number">02</span></div><h3>La quantification de l’énergie</h3><p>Découvrir pourquoi une particule confinée ne peut prendre que certaines valeurs d’énergie.</p><div class="formula">Eₙ = n²π²ħ² / 2mL²</div><div class="card-footer"><span class="level-tag student">Étudiant</span><span>États liés ↗</span></div></article>
+        <article class="resource-card" data-level-card="e"><div class="card-top"><span class="card-category">INFORMATION QUANTIQUE</span><span class="card-number">03</span></div><h3>L’intrication</h3><p>Explorer les corrélations quantiques et comprendre pourquoi elles ne permettent pas de transmettre un message.</p><div class="formula">(|00⟩ + |11⟩) / √2</div><div class="card-footer"><span class="level-tag student">Étudiant</span><span>Deux qubits ↗</span></div></article>
+        <article class="resource-card featured-card" data-level-card="c"><div class="card-top"><span class="card-category">PHYSIQUE THÉORIQUE</span><span class="card-number">04</span></div><h3>La phase de Berry</h3><p>Étudier la phase géométrique acquise par un état propre lors d'une évolution adiabatique cyclique.</p><div class="formula">γₙ = i∮ ⟨n|∇ᵣn⟩ · dR</div><div class="card-footer"><span class="level-tag researcher">Approfondissement</span><span>Géométrie ↗</span></div></article>
+        <article class="resource-card featured-card" data-level-card="c"><div class="card-top"><span class="card-category">FORMALISME QUANTIQUE</span><span class="card-number">05</span></div><h3>La matrice densité</h3><p>Décrire les états purs et mélangés, la pureté et le rôle de la trace partielle.</p><div class="formula">ρ = Σᵢ pᵢ |ψᵢ⟩⟨ψᵢ|</div><div class="card-footer"><span class="level-tag researcher">Approfondissement</span><span>États quantiques ↗</span></div></article>
+      </div>
+    </section>
 
-qc = QuantumCircuit(2)
-qc.h(0)
-qc.cx(0, 1)
-qc.measure_all()
+    <section class="practice-band" id="exercices">
+      <div class="practice-intro"><p class="eyebrow">02 / S'ENTRAÎNER</p><h2>La compréhension<br>se construit <em>en pratiquant.</em></h2><p>Des exercices pour tester ses connaissances, s'entraîner au raisonnement et consulter les corrections à son rythme.</p></div>
+      <div class="exercise-list">
+        <details class="exercise-item"><summary><span class="exercise-id">01</span><span><b>Probabilité de mesure</b><small>Qubit · Niveau étudiant</small></span><span class="plus">+</span></summary><div class="exercise-answer"><p>|ψ⟩ = (√3|0⟩ + |1⟩)/2. Quelle est la probabilité de mesurer 1 ?</p><b>Correction</b><p>Le coefficient de |1⟩ est 1/2. La probabilité vaut donc |1/2|² = <strong>1/4</strong>.</p></div></details>
+        <details class="exercise-item"><summary><span class="exercise-id">02</span><span><b>Niveaux d'une boîte</b><small>États liés · Niveau étudiant</small></span><span class="plus">+</span></summary><div class="exercise-answer"><p>Que vaut le rapport E₂/E₁ pour une particule dans une boîte infinie ?</p><b>Correction</b><p>L'énergie varie comme n² : E₂/E₁ = 2²/1² = <strong>4</strong>.</p></div></details>
+        <details class="exercise-item"><summary><span class="exercise-id">03</span><span><b>Deux portes de Hadamard</b><small>Portes quantiques · Niveau étudiant</small></span><span class="plus">+</span></summary><div class="exercise-answer"><p>Que donne H appliquée deux fois à |0⟩ ?</p><b>Correction</b><p>H² = I. On retrouve donc l'état initial <strong>|0⟩</strong>.</p></div></details>
+        <details class="exercise-item"><summary><span class="exercise-id">04</span><span><b>Commutateur de Pauli</b><small>Algèbre · Approfondissement</small></span><span class="plus">+</span></summary><div class="exercise-answer"><p>Calculez [σₓ, σᵧ].</p><b>Correction</b><p>σₓσᵧ = iσᵧ et σᵧσₓ = −iσᵧ. Ainsi, <strong>[σₓ, σᵧ] = 2iσ_z</strong>.</p></div></details>
+        <details class="exercise-item"><summary><span class="exercise-id">05</span><span><b>Phase de Berry d'un spin ½</b><small>Phase géométrique · Approfondissement</small></span><span class="plus">+</span></summary><div class="exercise-answer"><p>Le champ décrit un cône de demi-angle θ. Quelle phase acquiert le spin aligné sur le champ ?</p><b>Correction</b><p>γ = −Ω/2, avec Ω = 2π(1 − cos θ). Donc <strong>γ = −π(1 − cos θ)</strong>.</p></div></details>
+      </div>
+    </section>
 
-res = StatevectorSampler().run([qc], shots=1000).result()
-print(res[0].data.meas.get_counts())  # environ 500 '00' et 500 '11'</code></pre></article>
-<article data-n="c"><h3>Nombre de Chern (modèle de Qi-Wu-Zhang)</h3><p>Méthode des plaquettes de Fukui-Hatsugai-Suzuki.</p><pre><code>import numpy as np
-sx = np.array([[0,1],[1,0]]); sy = np.array([[0,-1j],[1j,0]])
-sz = np.diag([1,-1])
+    <section class="content-section" id="articles">
+      <div class="section-heading"><div><p class="eyebrow">03 / APPROFONDIR</p><h2>Articles & réflexions<span>.</span></h2><p class="section-intro">Des explications, des idées et des lectures autour des sciences.</p></div><a class="text-link" href="mailto:contact@atelierquantique.fr">Proposer un sujet ↗</a></div>
+      <div class="article-grid">
+        <article class="article-card"><div class="article-visual visual-cat"><span>Ψ</span><small>MESURE & DÉCOHÉRENCE</small></div><div class="article-body"><span class="article-meta">PHYSIQUE QUANTIQUE · 6 MIN</span><h3>Le chat de Schrödinger, sans le mythe</h3><p>Pourquoi les superpositions ne se voient-elles pas à notre échelle ? Une introduction à la décohérence et au problème de la mesure.</p><a href="#a-propos">Lire l'article <span>↗</span></a></div></article>
+        <article class="article-card"><div class="article-visual visual-bell"><span>CHSH</span><small>NON-LOCALITÉ & CORRÉLATIONS</small></div><div class="article-body"><span class="article-meta">FONDEMENTS · 8 MIN</span><h3>Inégalité CHSH : ce qu'elle teste</h3><p>Comprendre la borne classique |S| ≤ 2 et la limite quantique 2√2, dite borne de Tsirelson.</p><a href="#a-propos">Lire l'article <span>↗</span></a></div></article>
+      </div>
+    </section>
 
-def u(kx, ky, m=1.0):
-    h = np.sin(kx)*sx + np.sin(ky)*sy + (m+np.cos(kx)+np.cos(ky))*sz
-    return np.linalg.eigh(h)[1][:, 0]
+    <section class="code-section" id="programmation">
+      <div class="code-copy"><p class="eyebrow">04 / PROGRAMMER</p><h2>La physique<br>à l'épreuve du <em>code.</em></h2><p>Utiliser Python et les outils numériques pour simuler, visualiser et mieux comprendre les phénomènes physiques.</p><div class="code-pills"><span>Python</span><span>NumPy</span><span>Qiskit</span><span>Calcul scientifique</span></div></div>
+      <div class="code-window"><div class="code-title"><div><i></i><i></i><i></i></div><span>qubit.py</span><span>PYTHON</span></div><pre><code><span class="code-purple">import</span> numpy <span class="code-purple">as</span> np
 
-N = 40
-k = 2*np.pi*np.arange(N)/N
-U = np.array([[u(x, y) for y in k] for x in k])
-link = lambda a, b: np.sum(a.conj()*b, axis=-1)
-X = np.roll(U, -1, 0); Y = np.roll(U, -1, 1); XY = np.roll(X, -1, 1)
-F = np.angle(link(U,X)*link(X,XY)*link(XY,Y)*link(Y,U))
-print(F.sum()/(2*np.pi))  # ±1</code></pre></article>
-</section>
-<section id="a-propos" hidden>
-<h2>À propos</h2>
-<p>L’Atelier quantique est un site éducatif sur la physique quantique et la programmation, pour les élèves comme pour les chercheurs.</p>
-<p>Développeur : <strong>Papa Ousseynou Sarr</strong></p>
-</section>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-function show(){let h=location.hash.slice(1);if(!['cours','exercices','articles','programmation','a-propos'].includes(h))h='accueil';
-document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==h);
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-$('niveaux').hidden=h==='accueil'||h==='a-propos'}
-addEventListener('hashchange',show);show();
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-document.querySelectorAll('article').forEach(a=>a.hidden=b.dataset.l!=='tous'&&a.dataset.n!==b.dataset.l)});
-$('th').oninput=e=>{const t=+e.target.value,p=Math.round(Math.cos(t*Math.PI/360)**2*100);
-$('ang').textContent=t+'°';$('p0').textContent=p+' %';$('p1').textContent=100-p+' %';$('b0').style.width=p+'%';$('b1').style.width=100-p+'%'};
-</script>
+<span class="code-comment"># Porte de Hadamard</span>
+H = np.array([
+    [<span class="code-number">1</span>, <span class="code-number">1</span>],
+    [<span class="code-number">1</span>, -<span class="code-number">1</span>]
+]) / np.sqrt(<span class="code-number">2</span>)
+
+<span class="code-comment"># Préparer |0⟩ puis appliquer H</span>
+psi = H @ np.array([<span class="code-number">1</span>, <span class="code-number">0</span>])
+probs = np.abs(psi)**<span class="code-number">2</span>
+
+print(probs)
+<span class="code-output">[0.5 0.5]</span></code></pre><div class="code-foot"><span>● Simulation d'un qubit</span><span>Résultat attendu</span></div></div>
+    </section>
+
+    <section class="simulation-section" id="simulations">
+      <div class="section-heading"><div><p class="eyebrow">05 / EXPÉRIMENTER</p><h2>Un qubit en pratique<span>.</span></h2><p class="section-intro">Modifiez l'angle θ et observez comment les probabilités de mesure évoluent.</p></div><span class="simulation-badge">SIMULATION INTERACTIVE</span></div>
+      <div class="simulator">
+        <div class="sim-info"><span class="sim-label">ÉTAT DU SYSTÈME</span><div class="big-formula">|ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩</div><label for="theta">Angle θ <output id="angleValue">90°</output></label><input id="theta" type="range" min="0" max="180" value="90"><div class="range-ends"><span>0°</span><span>90°</span><span>180°</span></div><p class="sim-note">État pur réel, avec amplitudes réelles et positives dans la base computationnelle.</p></div>
+        <div class="sim-results"><div class="probability"><div><span class="state-dot zero"></span>Mesurer |0⟩</div><b id="prob0">50 %</b></div><div class="prob-track"><span id="bar0"></span></div><div class="probability"><div><span class="state-dot one"></span>Mesurer |1⟩</div><b id="prob1">50 %</b></div><div class="prob-track"><span id="bar1"></span></div><div class="sim-equation">P(0) + P(1) = <b>100 %</b></div></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="a-propos"><div class="about-mark">Ψ</div><div><p class="eyebrow">À PROPOS DU PROJET</p><h2>La science se partage.</h2><p>L’Atelier Quantique est un espace éducatif indépendant consacré à la physique, à la mécanique quantique et à la programmation scientifique. Son ambition : rendre les connaissances accessibles, encourager la curiosité et accompagner l'apprentissage, du premier concept aux approfondissements.</p><p class="signature">Un projet imaginé et développé par <b>Papa Ousseynou Sarr</b>.</p></div></section>
+
+    <section class="newsletter"><div><p class="eyebrow">RESTER CURIEUX</p><h2>Une idée à explorer ?</h2><p>Parcourir les ressources, revenir sur un concept ou suggérer un prochain sujet.</p></div><a class="button button-light" href="mailto:contact@atelierquantique.fr">Écrire un message ↗</a></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="#accueil">Ψ <b>L'ATELIER QUANTIQUE</b></a><span>Comprendre · Explorer · Expérimenter</span><span>© <span id="year"></span> — Papa Ousseynou Sarr</span></footer>
+  <script src="js/main.js"></script>
 </body>
 </html>
