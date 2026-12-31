@@ -1,21 +1,14 @@
-# L'Atelier Quantique — refonte
+# L’Atelier Quantique — Version 2
 
-## Contenu
-- `index.html` : structure et contenus du site
-- `css/style.css` : identité visuelle, composants et responsive design
-- `js/main.js` : menu latéral, thème clair/sombre, filtre de niveau et simulateur de qubit
+## Structure
+- `index.html` : accueil et rubriques indépendantes.
+- `css/style.css` : design, navigation latérale et adaptation mobile.
+- `js/main.js` : navigation, thème clair/sombre, filtre des cours et simulateur de qubit.
 
-## Tester en local
-Ouvrir `index.html` dans un navigateur. Pour un environnement local plus fiable, lancer un serveur statique (par exemple l'extension Live Server de VS Code).
+## Tester
+Ouvrir `index.html` dans un navigateur. Les chemins relatifs sont déjà configurés.
 
-## Publier sur GitHub Pages
-1. Décompresser l'archive.
-2. Remplacer les anciens fichiers du dépôt par le contenu de ce dossier.
-3. Vérifier que `index.html` se trouve à la racine publiée du dépôt.
-4. Commit/push sur la branche configurée dans Settings > Pages.
-5. Le site conserve son URL GitHub Pages actuelle.
+## Publication
+Pour GitHub Pages, déposer le contenu de ce dossier à la racine du dépôt (ou conserver cette structure si le dépôt publie ce sous-dossier).
 
-## Personnalisation à faire ensuite
-- Remplacer les adresses de contact provisoires par une adresse réelle.
-- Ajouter les pages détaillées de cours et d'articles.
-- Vérifier les contenus scientifiques avant publication.
+Les textes et contenus scientifiques de départ ont été conservés. Les rubriques sont désormais affichées séparément dans une interface à navigation latérale.
